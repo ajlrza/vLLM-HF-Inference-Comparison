@@ -98,7 +98,7 @@ SORT_PARAMS = (
 for param in SORT_PARAMS:
     for generator in ('vllm', 'trf'):
         df = None
-        if genreator == 'vllm':
+        if generator == 'vllm':
             df = vllm_df.sort_values(param, ascending=False)
         else:
             df = trf_df.sort_values(param, ascending=False)
