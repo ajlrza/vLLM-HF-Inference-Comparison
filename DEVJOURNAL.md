@@ -36,3 +36,22 @@ N/A
 I suppose, the engineering aspect of this project is once I optimize a component of inference per open-source framework [vLLM, HF] or I optimize the inputs directly.
 Component, as in any parameter or arguments that can be manually changed and inputs that can be changed passed on to the components. Since I did not build the frameworks
 myself, I would consider such engineering as optimization. In short, this project builds up my background and exposure to performance analysis, reading tracer files, and understanding how GPU architecture, operations. It also strengthens my capability of using vLLM, Transformers, and PyTorch as frameworks and toolings.
+
+### ```Context```: **Framework Ignorance** - 10PM
+
+####  ```Observation```
+
+While I'm trying to test per code cell before running the entire script, the vLLM profile script finally ran until I came across an error indicating
+an invalid operation involving "<" against token IDs. As it turns out, the random tokens, which I decided to swap to from using "Hello World" as a prompt,
+were 2-Dimensional, such that the "<" operator could not work on an instance of list and int, which meant a list[int] or list of integers. This list of integers
+came from the random tensors int. So I changed the dimensions to 1D only, which finally ran. Once it ran, I tried checking the trace json file and saw minimal
+data involving the inferencing. As it turns out again, vLLM separated its internal generation therefore the torch profiler could not probe into it.
+
+#### ```Action```
+
+Use vLLM's native profiler config and prioritize vLLM profiling activity for now before HuggingFace
+
+#### ```Takeaway```
+Perhaps, before anything else reading the documentation and familiarizing myself with the framework and its architecture is better than
+diving on to the script. It has costed me valuable time trying to address what is wrong with the script. From now on, I believe theory
+is everything before implementing. Otherwise, you could unnecessarily reinvent the wheel or worst hit a roadblock like I did.
