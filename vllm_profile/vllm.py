@@ -1,14 +1,10 @@
 import vllm, torch
 
-from transformers import AutoConfig, BitsAndBytesConfig
+from transformers import AutoConfig
 
 from vllm.config import ProfilerConfig
 
 config = AutoConfig.from_pretrained("Qwen/Qwen3-4B")
-
-quantize_config = BitsAndBytesConfig(
-    load_in_4bit=True,
-)
 
 torch.manual_seed(42)
 
