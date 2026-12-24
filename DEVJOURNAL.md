@@ -35,4 +35,4 @@ N/A
 #### ```Takeaway```
 I suppose, the engineering aspect of this project is once I optimize a component of inference per open-source framework [vLLM, HF] or I optimize the inputs directly.
 Component, as in any parameter or arguments that can be manually changed and inputs that can be changed passed on to the components. Since I did not build the frameworks
-myself, I would consider such engineering as optimization. In short, this project builds up my background and exposure to performance analysis, reading tracer files, and understanding how GPU architecture, operations, and large language models process the tensors internally which also builds up my CUDA knowledge indirectly.
+myself, I would consider such engineering as optimization. In short, this project builds up my background and exposure to performance analysis, reading tracer files, and understanding how GPU architecture, operations. It also strengthens my capability of using vLLM, Transformers, and PyTorch as frameworks and toolings.
