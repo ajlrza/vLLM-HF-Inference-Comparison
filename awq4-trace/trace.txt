@@ -1,0 +1,106 @@
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                 execute_context_1(128)_generation_0(0)         0.00%       0.000us         0.00%       0.000us       0.000us        1.205s       325.46%        1.205s        1.205s             1  
+                   execute_context_0(0)_generation_1(1)         0.00%       0.000us         0.00%       0.000us       0.000us     213.607ms        57.71%     213.607ms      14.240ms            15  
+void marlin::Marlin<1125899906910725l, 1125899906843...         0.00%       0.000us         0.00%       0.000us       0.000us     173.133ms        46.77%     173.133ms      80.154us          2160  
+void marlin::Marlin<1125899906910725l, 1125899906843...         0.00%       0.000us         0.00%       0.000us       0.000us      70.533ms        19.05%      70.533ms     489.812us           144  
+                                               aten::mm         0.30%     779.570us         0.40%       1.042ms      65.108us      53.219ms        14.38%      53.219ms       3.326ms            16  
+void gemv2T_kernel_val<int, int, __half, __half, __h...         0.00%       0.000us         0.00%       0.000us       0.000us      53.219ms        14.38%      53.219ms       3.326ms            16  
+                               kernel_unified_attention         0.00%       0.000us         0.00%       0.000us       0.000us      44.124ms        11.92%      44.124ms      76.603us           576  
+                    vllm::unified_attention_with_output         0.14%     377.766us       427.21%        1.124s      31.233ms      26.056ms         7.04%      26.056ms     723.789us            36  
+      triton_red_fused_fused_add_rms_norm_marlin_gemm_2         0.00%       0.000us         0.00%       0.000us       0.000us       3.832ms         1.04%       3.832ms       6.842us           560  
+triton_per_fused_rms_norm_rotary_embedding_split_wit...         0.00%       0.000us         0.00%       0.000us       0.000us       3.195ms         0.86%       3.195ms       5.705us           560  
+      triton_red_fused_fused_add_rms_norm_marlin_gemm_0         0.00%       0.000us         0.00%       0.000us       0.000us       3.048ms         0.82%       3.048ms       5.292us           576  
+          triton_poi_fused_marlin_gemm_mul_silu_slice_1         0.00%       0.000us         0.00%       0.000us       0.000us       2.910ms         0.79%       2.910ms       5.052us           576  
+triton_per_fused_rms_norm_rotary_embedding_split_wit...         0.00%       0.000us         0.00%       0.000us       0.000us       2.759ms         0.75%       2.759ms       4.927us           560  
+                                             aten::sort         0.45%       1.196ms         1.28%       3.358ms     209.889us       2.757ms         0.74%       2.837ms     177.308us            16  
+                                        reduce_segments         0.00%       0.000us         0.00%       0.000us       0.000us       2.602ms         0.70%       2.602ms       4.818us           540  
+                                         aten::_softmax         0.08%     221.592us         0.23%     608.089us      38.006us       2.456ms         0.66%       2.456ms     153.486us            16  
+void at::native::(anonymous namespace)::cunn_SoftMax...         0.00%       0.000us         0.00%       0.000us       0.000us       2.456ms         0.66%       2.456ms     153.486us            16  
+                         reshape_and_cache_kernel_flash         0.00%       0.000us         0.00%       0.000us       0.000us       2.336ms         0.63%       2.336ms       4.055us           576  
+void at_cuda_detail::cub::detail::radix_sort::Device...         0.00%       0.000us         0.00%       0.000us       0.000us       2.196ms         0.59%       2.196ms      34.314us            64  
+                                        cudaGraphLaunch         4.87%      12.810ms         4.87%      12.810ms     246.345us     743.980us         0.20%     743.980us      14.307us            52  
+                                            aten::index         0.87%       2.278ms         1.44%       3.787ms      47.342us     513.942us         0.14%     513.942us       6.424us            80  
+                                         aten::scatter_         0.11%     285.605us         0.17%     436.074us      27.255us     406.521us         0.11%     406.521us      25.408us            16  
+void at::native::_scatter_gather_elementwise_kernel<...         0.00%       0.000us         0.00%       0.000us       0.000us     406.521us         0.11%     406.521us      25.408us            16  
+                          vllm::unified_kv_cache_update         0.13%     354.335us         5.51%      14.503ms     402.848us     367.640us         0.10%     367.640us      10.212us            36  
+                                            aten::copy_         0.55%       1.442ms         1.21%       3.194ms      22.183us     357.591us         0.10%     357.591us       2.483us           144  
+                                       cuLaunchKernelEx         1.29%       3.406ms         1.29%       3.406ms      15.341us     273.914us         0.07%     273.914us       1.234us           222  
+void at::native::index_elementwise_kernel<128, 4, at...         0.00%       0.000us         0.00%       0.000us       0.000us     273.083us         0.07%     273.083us       5.689us            48  
+                                        Memset (Device)         0.00%       0.000us         0.00%       0.000us       0.000us     208.119us         0.06%     208.119us       2.168us            96  
+                                  _gumbel_sample_kernel         0.00%       0.000us         0.00%       0.000us       0.000us     190.839us         0.05%     190.839us      11.927us            16  
+void at_cuda_detail::cub::detail::radix_sort::Device...         0.00%       0.000us         0.00%       0.000us       0.000us     189.726us         0.05%     189.726us      11.858us            16  
+void at::native::elementwise_kernel<128, 4, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us     158.812us         0.04%     158.812us       4.963us            32  
+                                           aten::cumsum         0.21%     548.163us         0.32%     838.913us      52.432us     155.452us         0.04%     155.452us       9.716us            16  
+void at::native::index_elementwise_kernel<128, 4, at...         0.00%       0.000us         0.00%       0.000us       0.000us     144.317us         0.04%     144.317us       9.020us            16  
+                                    _temperature_kernel         0.00%       0.000us         0.00%       0.000us       0.000us     130.077us         0.04%     130.077us       8.130us            16  
+void at_cuda_detail::cub::detail::scan::DeviceScanKe...         0.00%       0.000us         0.00%       0.000us       0.000us     127.004us         0.03%     127.004us       7.938us            16  
+                                     aten::masked_fill_         0.10%     274.788us         0.19%     505.856us      15.808us     122.043us         0.03%     122.043us       3.814us            32  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us     122.043us         0.03%     122.043us       3.814us            32  
+at::native::(anonymous namespace)::fill_reverse_indi...         0.00%       0.000us         0.00%       0.000us       0.000us     121.564us         0.03%     121.564us       7.598us            16  
+void at::native::unrolled_elementwise_kernel<at::nat...         0.00%       0.000us         0.00%       0.000us       0.000us     107.963us         0.03%     107.963us       6.748us            16  
+triton_red_fused__to_copy_embedding_marlin_gemm_rms_...         0.00%       0.000us         0.00%       0.000us       0.000us     107.677us         0.03%     107.677us       6.730us            16  
+                  triton_red_fused_fused_add_rms_norm_2         0.00%       0.000us         0.00%       0.000us       0.000us      97.373us         0.03%      97.373us       6.086us            16  
+void at::native::index_elementwise_kernel<128, 4, at...         0.00%       0.000us         0.00%       0.000us       0.000us      96.542us         0.03%      96.542us       6.034us            16  
+                            _gather_block_tables_kernel         0.00%       0.000us         0.00%       0.000us       0.000us      93.310us         0.03%      93.310us       5.832us            16  
+                                            aten::fill_         0.29%     766.726us         0.56%       1.487ms      18.586us      92.767us         0.03%      92.767us       1.160us            80  
+                                    _post_update_kernel         0.00%       0.000us         0.00%       0.000us       0.000us      91.903us         0.02%      91.903us       5.744us            16  
+triton_per_fused_rms_norm_rotary_embedding_split_wit...         0.00%       0.000us         0.00%       0.000us       0.000us      91.901us         0.02%      91.901us       5.744us            16  
+                          _compute_slot_mappings_kernel         0.00%       0.000us         0.00%       0.000us       0.000us      84.895us         0.02%      84.895us       5.306us            16  
+                                               aten::lt         0.10%     258.542us         0.15%     393.081us      24.568us      83.293us         0.02%      83.293us       5.206us            16  
+                         Memcpy DtoD (Device -> Device)         0.00%       0.000us         0.00%       0.000us       0.000us      80.159us         0.02%      80.159us       5.010us            16  
+triton_per_fused_rms_norm_rotary_embedding_split_wit...         0.00%       0.000us         0.00%       0.000us       0.000us      78.942us         0.02%      78.942us       4.934us            16  
+                   _get_num_sampled_and_rejected_kernel         0.00%       0.000us         0.00%       0.000us       0.000us      76.606us         0.02%      76.606us       4.788us            16  
+                                              aten::sub         0.21%     550.867us         0.32%     831.685us      25.990us      76.283us         0.02%      76.283us       2.384us            32  
+               _combine_sampled_and_draft_tokens_kernel         0.00%       0.000us         0.00%       0.000us       0.000us      75.870us         0.02%      75.870us       4.742us            16  
+                                               aten::le         0.11%     288.215us         0.16%     422.902us      26.431us      75.519us         0.02%      75.519us       4.720us            16  
+                         Memcpy HtoD (Pinned -> Device)         0.00%       0.000us         0.00%       0.000us       0.000us      64.288us         0.02%      64.288us       2.009us            32  
+                                           aten::gather         0.12%     303.751us         0.18%     482.058us      30.129us      57.661us         0.02%      57.661us       3.604us            16  
+void at::native::_scatter_gather_elementwise_kernel<...         0.00%       0.000us         0.00%       0.000us       0.000us      57.661us         0.02%      57.661us       3.604us            16  
+                                 _gumbel_combine_kernel         0.00%       0.000us         0.00%       0.000us       0.000us      53.824us         0.01%      53.824us       3.364us            16  
+void at::native::unrolled_elementwise_kernel<at::nat...         0.00%       0.000us         0.00%       0.000us       0.000us      53.726us         0.01%      53.726us       3.358us            16  
+                         Memcpy DtoH (Device -> Pinned)         0.00%       0.000us         0.00%       0.000us       0.000us      51.455us         0.01%      51.455us       1.608us            32  
+void at_cuda_detail::cub::detail::radix_sort::Device...         0.00%       0.000us         0.00%       0.000us       0.000us      41.247us         0.01%      41.247us       2.578us            16  
+                           _prepare_pos_seq_lens_kernel         0.00%       0.000us         0.00%       0.000us       0.000us      41.151us         0.01%      41.151us       2.572us            16  
+void at::native::vectorized_elementwise_kernel<2, at...         0.00%       0.000us         0.00%       0.000us       0.000us      39.294us         0.01%      39.294us       2.456us            16  
+                                          memcpy32_post         0.00%       0.000us         0.00%       0.000us       0.000us      38.208us         0.01%      38.208us       2.547us            15  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us      36.989us         0.01%      36.989us       2.312us            16  
+                                    _apply_write_kernel         0.00%       0.000us         0.00%       0.000us       0.000us      35.934us         0.01%      35.934us       7.187us             5  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us      32.672us         0.01%      32.672us       2.042us            16  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us      31.584us         0.01%      31.584us       1.974us            16  
+                                           aten::arange         0.11%     286.757us         0.55%       1.458ms      45.566us      30.208us         0.01%      60.416us       1.888us            32  
+void (anonymous namespace)::elementwise_kernel_with_...         0.00%       0.000us         0.00%       0.000us       0.000us      30.208us         0.01%      30.208us       1.888us            16  
+void at::native::unrolled_elementwise_kernel<at::nat...         0.00%       0.000us         0.00%       0.000us       0.000us      28.511us         0.01%      28.511us       1.782us            16  
+void at_cuda_detail::cub::detail::scan::DeviceScanIn...         0.00%       0.000us         0.00%       0.000us       0.000us      28.448us         0.01%      28.448us       1.778us            16  
+                                  cudaStreamIsCapturing         0.06%     160.864us         0.06%     160.864us       1.247us      26.239us         0.01%      26.239us       0.203us           129  
+                         _prepare_prefill_inputs_kernel         0.00%       0.000us         0.00%       0.000us       0.000us       7.359us         0.00%       7.359us       7.359us             1  
+                                    cudaStreamWaitEvent         0.01%      33.450us         0.01%      33.450us       2.091us       5.056us         0.00%       5.056us       0.316us            16  
+                                        cudaEventRecord         0.04%      97.051us         0.04%      97.051us       3.033us       4.384us         0.00%       4.384us       0.137us            32  
+                               cudaEventRecordWithFlags         0.05%     128.260us         0.05%     128.260us       2.004us       3.200us         0.00%       3.200us       0.050us            64  
+                 execute_context_1(128)_generation_0(0)         0.07%     196.512us       437.72%        1.152s        1.152s       0.000us         0.00%      27.178ms      27.178ms             1  
+                                            aten::slice         0.75%       1.972ms         1.01%       2.655ms       5.374us       0.000us         0.00%       0.000us       0.000us           494  
+                                       aten::as_strided         0.49%       1.281ms         0.49%       1.281ms       1.459us       0.000us         0.00%       0.000us       0.000us           878  
+                                Activity Buffer Request         0.24%     631.011us         0.24%     631.011us     631.011us       0.000us         0.00%       0.000us       0.000us             1  
+                                       cudaLaunchKernel         1.88%       4.958ms         1.88%       4.958ms      10.328us       0.000us         0.00%       0.000us       0.000us           480  
+                                       aten::lift_fresh         0.02%      46.013us         0.02%      46.013us       0.479us       0.000us         0.00%       0.000us       0.000us            96  
+                                        aten::is_pinned         0.11%     294.888us         0.20%     514.031us      16.063us       0.000us         0.00%       0.000us       0.000us            32  
+                               cudaPointerGetAttributes         0.08%     219.143us         0.08%     219.143us       6.848us       0.000us         0.00%       0.000us       0.000us            32  
+                                            aten::empty         0.73%       1.927ms         0.87%       2.294ms      10.820us       0.000us         0.00%       0.000us       0.000us           212  
+                                         cudaEventQuery         0.15%     387.428us         0.15%     387.428us       3.340us       0.000us         0.00%       0.000us       0.000us           116  
+                                          cudaHostAlloc         0.08%     212.326us         0.08%     212.326us      30.332us       0.000us         0.00%       0.000us       0.000us             7  
+                                               aten::to         0.08%     209.398us         1.18%       3.097ms      24.195us       0.000us         0.00%     136.861us       1.069us           128  
+                                         aten::_to_copy         0.15%     387.114us         1.10%       2.888ms      45.119us       0.000us         0.00%     136.861us       2.138us            64  
+                                    aten::empty_strided         0.30%     793.073us         0.39%       1.026ms      12.828us       0.000us         0.00%       0.000us       0.000us            80  
+                                        cudaMemcpyAsync         0.49%       1.287ms         0.49%       1.287ms      16.083us       0.000us         0.00%       0.000us       0.000us            80  
+                                          aten::resize_         0.04%     114.975us         0.04%     114.975us       7.186us       0.000us         0.00%       0.000us       0.000us            16  
+                                            aten::zeros         0.04%     104.983us         0.23%     607.952us      37.997us       0.000us         0.00%      31.584us       1.974us            16  
+                                            aten::zero_         0.03%      69.649us         0.14%     377.934us      23.621us       0.000us         0.00%      31.584us       1.974us            16  
+                                           aten::unbind         0.04%     107.818us         0.07%     175.888us      10.993us       0.000us         0.00%       0.000us       0.000us            16  
+                                           aten::select         0.07%     187.381us         0.09%     229.402us       4.779us       0.000us         0.00%       0.000us       0.000us            48  
+                                              aten::max         0.06%     153.339us         0.09%     236.227us      14.764us       0.000us         0.00%       0.000us       0.000us            16  
+                                             aten::item         0.03%      68.595us         0.05%     132.249us       4.133us       0.000us         0.00%       0.000us       0.000us            32  
+                              aten::_local_scalar_dense         0.02%      63.654us         0.02%      63.654us       1.989us       0.000us         0.00%       0.000us       0.000us            32  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 263.193ms
+Self CUDA time total: 370.170ms
