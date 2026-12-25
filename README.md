@@ -1,4 +1,4 @@
-# vLLM & HF Inference Comparison [WIP]
+# vLLM Qwen3-4B Profile: AWQ 4-Bit & FP-8
 
 Profiling of Qwen3-4B AWQ 4-Bit & Qwen3-4B FP8 quantizations in vLLM offline inference
 
