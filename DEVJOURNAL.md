@@ -55,3 +55,22 @@ Use vLLM's native profiler config and prioritize vLLM profiling activity for now
 Perhaps, before anything else reading the documentation and familiarizing myself with the framework and its architecture is better than
 diving on to the script. It has costed me valuable time trying to address what is wrong with the script. From now on, I believe theory
 is everything before implementing. Otherwise, you could unnecessarily reinvent the wheel or worst hit a roadblock like I did.
+
+
+## [12/24/2026 / Entry #2] 
+
+### ```Context```: **Change of Model & Overall Objeactive** - 3PM
+
+####  ```Observation```
+
+Yesterday. I had decided to use the same configs for both vLLM and HuggingFace along with manual seeding of 42 to ensure reproducibility and consistency. Part of that configuration is the quantized format for loading the model weights. I had an initial assumption that fp8 config for vLLM.LLM() would be equivalent to BitsAndBytes's load_in_8bit but I was unfortunately mistkaen. So I decided to direct all GPU workflow under Device 0 per vLLM and HF scripts, since I still do not know how to distribute
+workload across devices and may vary across vLLM and HF due to their archietctures or that they handle the multi-GPU workload differently. Then, I hit another roadblock
+where I ran out of memory in the vLLM side.
+
+#### ```Action```
+
+Change Qwen model to a quantized format instead due to 1. Quantization differences and 2. Device mapping & workload handling difference. The reason is that, quantized models were necessary for GPU T4 and since mapping to device 0 provides singular workload rather than letting vLLM and HF map to devices automatically, where the two of them handle it differently
+
+#### ```Takeaway```
+
+Research and research first beforehand, abstractions are different but fundamentals aren't, e.g quantization & tensors. Although, I have learned how to design and manage a project involving different systems and frameworks.
