@@ -74,3 +74,27 @@ Change Qwen model to a quantized format instead due to 1. Quantization differenc
 #### ```Takeaway```
 
 Research and research first beforehand, abstractions are different but fundamentals aren't, e.g quantization & tensors. Although, I have learned how to design and manage a project involving different systems and frameworks.
+
+### ```Context```: **Further Pivot & Dropping HuggingFace Profiling** - 8PM
+
+####  ```Observation```
+
+After switching to GGUF, I have faced another bug again in vLLM, wherein the model weights were initialized immediately before waiting on a process - the core essence of what I understood from reading the issue on vLLM's repository. I did learn a bit technically and I went on to their codebase to see for myself. I could only grasp a bit, since I knew for a fact that it's not yet debugged. So I decided to drop GGUF, and move on again. I asked AI any other quantized file path that is under vLLM's registry
+or ones that are able to be resolved. So, I landed with AWQ, it worked for the first time but only for vLLM. For HF, it did not work. I have forgotten the error since I already deleted the notebook to clutter up my space, it was a deliberate project choice. 
+
+#### ```Action```
+
+Focus on vLLM inference profile instead on Qwen3-4B-AWQ & Qwem3-4B-FP8. which is still under the profiling of quantized models.
+
+#### ```Takeaway```
+
+Along the way, one will experience a lot of bugs and errors if they choose not to ask AI, but at the same time it also prevents from leading me astray. I did not
+ask AI to debug it fully, since I know it'll steer me in a different direction and that I hold the context itself. I also learned a bit of bug workflows in open-source
+repository and reproducing them.
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+#### ```OVERALL TAKEAWAY```
+
+For years now, I saw more value in being able to develop brilliant personal projects where you engineer the logic, design the architecture, and implement them in code,
+but perhaps the true value in industry lies in navigating code that people did not write and just being smart overall with using the tools/library/frameworks they've created. Although, I still place value in coding and software engineering, it's just that operating in silo may not be ideal. To be fair, I was able to build a mental model for this entire project, albeit it was just scripting and using other people's code. I'm able to read the documentation and whether or not to implement them in my script, and how they would affect it.
